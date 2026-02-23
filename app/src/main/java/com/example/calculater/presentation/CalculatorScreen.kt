@@ -11,9 +11,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 
+import androidx.hilt.navigation.compose.hiltViewModel
+
 @Composable
 fun CalculatorScreen(
-    viewModel: CalculatorViewModel = viewModel()
+    viewModel: CalculatorViewModel = hiltViewModel()
 ) {
     Column(
         modifier = Modifier
@@ -63,7 +65,6 @@ fun CalculatorScreen(
         }
     }
 }
-
 @Composable
 fun CalcButton(text: String, onClick: () -> Unit) {
     Button(

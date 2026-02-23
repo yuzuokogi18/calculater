@@ -4,8 +4,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 
-class CalculatorViewModel : ViewModel() {
+@HiltViewModel
+class CalculatorViewModel @Inject constructor() : ViewModel() {
 
     var display by mutableStateOf("0")
         private set
@@ -39,7 +42,6 @@ class CalculatorViewModel : ViewModel() {
 
     fun onEqual() {
         val secondNumber = display.toDouble()
-
         val result = when (operation) {
             "+" -> firstNumber + secondNumber
             "-" -> firstNumber - secondNumber
